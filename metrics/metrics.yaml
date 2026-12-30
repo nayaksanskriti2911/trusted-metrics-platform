@@ -1,0 +1,50 @@
+# Governed metric definitions: the only things agents can query.
+metrics:
+  - name: bookings_usd
+    description: Total bookings in USD.
+    table: sales_bookings
+    expr: SUM(bookings_usd)
+    dimensions: [region, product]
+    roles: [exec, sales_analyst]
+  - name: deals_closed
+    description: Number of deals closed.
+    table: sales_bookings
+    expr: SUM(deals)
+    dimensions: [region, product]
+    roles: [exec, sales_analyst]
+  - name: avg_deal_size_usd
+    description: Bookings divided by deals.
+    table: sales_bookings
+    expr: SUM(bookings_usd) * 1.0 / NULLIF(SUM(deals), 0)
+    dimensions: [region, product]
+    roles: [exec, sales_analyst]
+  - name: cases_opened
+    description: Support cases opened.
+    table: support_cases
+    expr: SUM(cases_opened)
+    dimensions: [region, priority]
+    roles: [exec, support_analyst]
+  - name: case_close_rate
+    description: Cases closed divided by cases opened.
+    table: support_cases
+    expr: SUM(cases_closed) * 1.0 / NULLIF(SUM(cases_opened), 0)
+    dimensions: [region, priority]
+    roles: [exec, support_analyst]
+  - name: agent_resolution_rate
+    description: Share of AI-agent sessions resolved without a human.
+    table: agent_usage
+    expr: SUM(resolved_by_agent) * 1.0 / NULLIF(SUM(sessions), 0)
+    dimensions: [agent_name]
+    roles: [exec, support_analyst]
+  - name: agent_sessions
+    description: AI-agent sessions.
+    table: agent_usage
+    expr: SUM(sessions)
+    dimensions: [agent_name]
+    roles: [exec, support_analyst]
+  - name: agent_latency_ms
+    description: Session-weighted average agent latency in milliseconds.
+    table: agent_usage
+    expr: SUM(avg_latency_ms * sessions) * 1.0 / NULLIF(SUM(sessions), 0)
+    dimensions: [agent_name]
+    roles: [exec, support_analyst]

@@ -1,0 +1,14 @@
+name: agent_usage
+version: 1.0.0
+owner: ai-platform@example.com
+description: Daily usage and quality of customer-facing AI agents.
+partition_key: ds
+primary_key: [ds, agent_name]
+freshness_hours: 30
+columns:
+  - {name: ds, type: date, nullable: false}
+  - {name: agent_name, type: string, nullable: false}
+  - {name: sessions, type: int, nullable: false, min: 0}
+  - {name: resolved_by_agent, type: int, nullable: false, min: 0}
+  - {name: avg_latency_ms, type: float, nullable: false, min: 0, max: 60000}
+  - {name: thumbs_up_rate, type: float, nullable: true, min: 0, max: 1}

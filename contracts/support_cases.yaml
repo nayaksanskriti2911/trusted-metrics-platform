@@ -1,0 +1,14 @@
+name: support_cases
+version: 1.0.0
+owner: support-analytics@example.com
+description: Daily support case volume and resolution by region and priority.
+partition_key: ds
+primary_key: [ds, region, priority]
+freshness_hours: 30
+columns:
+  - {name: ds, type: date, nullable: false}
+  - {name: region, type: string, nullable: false, allowed: [AMER, EMEA, APAC, LATAM]}
+  - {name: priority, type: string, nullable: false, allowed: [P1, P2, P3]}
+  - {name: cases_opened, type: int, nullable: false, min: 0}
+  - {name: cases_closed, type: int, nullable: false, min: 0}
+  - {name: median_resolution_hours, type: float, nullable: true, min: 0, max: 720}

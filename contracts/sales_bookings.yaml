@@ -1,0 +1,14 @@
+name: sales_bookings
+version: 1.0.0
+owner: sales-ops@example.com
+description: Daily bookings by region and product, published by Sales Ops.
+partition_key: ds
+primary_key: [ds, region, product]
+freshness_hours: 30
+columns:
+  - {name: ds, type: date, nullable: false}
+  - {name: region, type: string, nullable: false, allowed: [AMER, EMEA, APAC, LATAM]}
+  - {name: product, type: string, nullable: false, allowed: [Sales Cloud, Service Cloud, Data Cloud, Agentforce]}
+  - {name: bookings_usd, type: float, nullable: false, min: 0}
+  - {name: deals, type: int, nullable: false, min: 0}
+  - {name: owner_email, type: string, nullable: true, pii: true}

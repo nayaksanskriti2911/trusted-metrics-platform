@@ -1,0 +1,103 @@
+{
+  "days": 45,
+  "published": 132,
+  "quarantined": [
+    {
+      "feed": "sales_bookings",
+      "ds": "2026-11-11",
+      "status": "quarantined",
+      "rows": 16,
+      "reasons": [
+        "bookings_usd: 1 values below 0.0"
+      ]
+    },
+    {
+      "feed": "support_cases",
+      "ds": "2026-11-21",
+      "status": "quarantined",
+      "rows": 12,
+      "reasons": [
+        "missing columns: ['cases_closed']",
+        "unexpected columns: ['closed_cases']"
+      ]
+    },
+    {
+      "feed": "agent_usage",
+      "ds": "2026-11-26",
+      "status": "quarantined",
+      "rows": 7,
+      "reasons": [
+        "primary key ['ds', 'agent_name']: 1 duplicate rows"
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "feed": "sales_bookings",
+      "ds": "2026-12-01",
+      "status": "missing",
+      "rows": 0,
+      "reasons": [
+        "file not landed"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "ds": "2026-11-11",
+      "alert": "[COMPLETENESS] sales_bookings 2026-11-11: partition missing"
+    },
+    {
+      "ds": "2026-11-21",
+      "alert": "[COMPLETENESS] support_cases 2026-11-21: partition missing"
+    },
+    {
+      "ds": "2026-11-26",
+      "alert": "[COMPLETENESS] agent_usage 2026-11-26: partition missing"
+    },
+    {
+      "ds": "2026-12-01",
+      "alert": "[COMPLETENESS] sales_bookings 2026-12-01: partition missing"
+    },
+    {
+      "ds": "2026-12-07",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 0.686 > 0.25, KS p=0.00128"
+    },
+    {
+      "ds": "2026-12-08",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 2.214 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-09",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 3.0 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-10",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 7.293 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-11",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 7.293 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-11",
+      "alert": "[COMPLETENESS] support_cases 2026-12-11: 6 rows vs median 12.0"
+    },
+    {
+      "ds": "2026-12-12",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 7.293 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-13",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 7.293 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-14",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 5.329 > 0.25, KS p=0.0"
+    },
+    {
+      "ds": "2026-12-15",
+      "alert": "[DRIFT] agent_usage.avg_latency_ms PSI 5.174 > 0.25, KS p=0.0"
+    }
+  ]
+}

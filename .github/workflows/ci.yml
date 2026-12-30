@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Acceptance tests (SPEC-001)
+        run: pytest
+      - name: Pipeline + golden-set gate
+        run: |
+          PYTHONPATH=src python -m trusted_metrics.pipeline
+          PYTHONPATH=src python -m trusted_metrics.agent_eval
+  prod-code-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Compile Spark job and Airflow DAG (not executed)
+        run: python -m py_compile jobs/publish_partition_spark.py orchestration/metrics_dag.py

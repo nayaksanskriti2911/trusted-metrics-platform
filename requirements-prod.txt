@@ -1,0 +1,4 @@
+# For jobs/ and orchestration/ (not exercised in CI)
+pyspark>=3.5
+apache-airflow>=2.9
+apache-airflow-providers-apache-spark
